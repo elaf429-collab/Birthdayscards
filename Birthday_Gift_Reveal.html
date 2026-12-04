@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday 🎂T🎂</title>
+    <style>
+        /* إعادة ضبط الأساسيات لضمان التوافق التام */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fff3f5 0%, #ffe4e6 50%, #fbcfe8 100%);
+        }
+
+        /* حاوية التمركز المطلق للشاشة */
+        .wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- تصميم الهدية --- */
+        .gift-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 170px;
+            height: 150px;
+            background: linear-gradient(135deg, #ff49db 0%, #ff7849 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 73, 219, 0.3);
+            transition: transform 0.3s ease, opacity 0.4s ease;
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: -22px;
+            left: -10px;
+            width: 190px;
+            height: 34px;
+            background: linear-gradient(135deg, #ff5be4 0%, #ff8856 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        /* الأشرطة والعقدة */
+        .ribbon-v {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 100%;
+            background: #f59e0b;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 28px;
+            background: #f59e0b;
+        }
+
+        .bow-left, .bow-right {
+            position: absolute;
+            top: -16px;
+            width: 26px;
+            height: 22px;
+            background: #f59e0b;
+            border-radius: 50% 50% 0 50%;
+        }
+        .bow-left { left: calc(50% - 22px); transform: rotate(-20deg); }
+        .bow-right { right: calc(50% - 22px); border-radius: 50% 50% 50% 0; transform: rotate(20deg); }
+
+        .shadow {
+            width: 130px;
+            height: 14px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            margin-top: 25px;
+        }
+
+        /* تحريك فتح الهدية */
+        .gift-box.open .gift-lid {
+            transform: translateY(-70px);
+            opacity: 0;
+        }
+
+        .gift-box.open {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+
+        /* --- تصميم الكرت --- */
+        .card-wrapper {
+            position: absolute;
+            width: calc(100% - 40px);
+            max-width: 320px;
+            opacity: 0;
+            transform: scale(0.85);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-wrapper.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 35px 25px 25px 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .crown-icon {
+            font-size: 36px;
+            line-height: 1;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* ترتيب الكلام وضمان عدم البعثرة */
+        .birthday-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #d97706;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+            direction: ltr;
+        }
+
+        .birthday-sub {
+            font-size: 24px;
+            font-weight: 800;
+            color: #db2777;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            direction: ltr;
+        }
+
+        .emoji {
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            font-size: 24px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* زر إعادة الإغلاق */
+        .btn-reset {
+            margin-top: 25px;
+            padding: 8px 20px;
+            border: none;
+            background-color: #fff1f2;
+            color: #e11d48;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reset:active {
+            background-color: #ffe4e6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <!-- الهدية -->
+        <div id="gift-section" class="gift-container" onclick="openGift()">
+            <div id="gift-box" class="gift-box">
+                <div class="gift-lid">
+                    <div class="ribbon-v"></div>
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                </div>
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+
+        <!-- الكرت -->
+        <div id="card-wrapper" class="card-wrapper">
+            <div class="card">
+                <span class="crown-icon">👑</span>
+                
+                <!-- السطر الأول -->
+                <div class="birthday-title">
+                    Happy birthday
+                </div>
+                
+                <!-- السطر الثاني -->
+                <div class="birthday-sub">
+                    <span class="emoji">🎂</span><span>T</span><span class="emoji">🎂</span>
+                </div>
+
+                <!-- زر الإغلاق -->
+                <button class="btn-reset" onclick="resetGift()">إعادة الإغلاق 🎁</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let isOpen = false;
+
+        function openGift() {
+            if (isOpen) return;
+            isOpen = true;
+
+            const giftBox = document.getElementById('gift-box');
+            const giftSection = document.getElementById('gift-section');
+            const cardWrapper = document.getElementById('card-wrapper');
+
+            giftBox.classList.add('open');
+
+            setTimeout(() => {
+                giftSection.classList.add('hidden');
+                cardWrapper.classList.add('visible');
+            }, 350);
+        }
+
+        function resetGift() {
+            const giftBox = document.getElementById('gift-box');
+            const giftSection = document.getElementById('gift-section');
+            const cardWrapper = document.getElementById('card-wrapper');
+
+            cardWrapper.classList.remove('visible');
+            
+            setTimeout(() => {
+                giftSection.classList.remove('hidden');
+                giftBox.classList.remove('open');
+                isOpen = false;
+            }, 350);
+        }
+    </script>
+</body>
+</html>
